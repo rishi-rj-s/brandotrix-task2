@@ -11,11 +11,11 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0a0f0c]/80 backdrop-blur-xl">
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#50D890]/20 bg-[#272727]/80 backdrop-blur-xl shadow-lg shadow-black/20">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-black/50 overflow-hidden shadow-lg shadow-emerald-500/20 transition-all duration-300 group-hover:shadow-emerald-500/40 group-hover:scale-105 border border-white/10">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#272727]/50 overflow-hidden shadow-lg shadow-[#50D890]/10 transition-all duration-300 group-hover:shadow-[#50D890]/20 group-hover:scale-105 border border-[#EFFFFB]/10">
             <Image
               src="/logo.png"
               alt="Greenergy Logo"
@@ -24,8 +24,8 @@ export default function Navbar() {
               className="object-cover h-full w-full"
             />
           </div>
-          <span className="text-lg font-bold text-white tracking-tight">
-            Green<span className="text-emerald-400">ergy</span>
+          <span className="text-lg font-bold text-[#EFFFFB] tracking-tight">
+            Green<span className="text-[#50D890]">ergy</span>
           </span>
         </Link>
 
@@ -35,8 +35,8 @@ export default function Navbar() {
             href="/"
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
               pathname === "/"
-                ? "bg-emerald-500/15 text-emerald-400"
-                : "text-gray-400 hover:bg-white/5 hover:text-white"
+                ? "bg-[#50D890]/15 text-[#50D890]"
+                : "text-[#EFFFFB]/60 hover:bg-[#EFFFFB]/5 hover:text-[#EFFFFB]"
             }`}
           >
             Home
@@ -45,8 +45,8 @@ export default function Navbar() {
             href="/products"
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
               pathname === "/products"
-                ? "bg-emerald-500/15 text-emerald-400"
-                : "text-gray-400 hover:bg-white/5 hover:text-white"
+                ? "bg-[#50D890]/15 text-[#50D890]"
+                : "text-[#EFFFFB]/60 hover:bg-[#EFFFFB]/5 hover:text-[#EFFFFB]"
             }`}
           >
             Products
@@ -57,8 +57,8 @@ export default function Navbar() {
             id="cart-link"
             className={`relative flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
               pathname === "/cart"
-                ? "bg-emerald-500/15 text-emerald-400"
-                : "text-gray-400 hover:bg-white/5 hover:text-white"
+                ? "bg-[#50D890]/15 text-[#50D890]"
+                : "text-[#EFFFFB]/60 hover:bg-[#EFFFFB]/5 hover:text-[#EFFFFB]"
             }`}
           >
             <svg
@@ -76,7 +76,7 @@ export default function Navbar() {
             </svg>
             Cart
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-emerald-500 px-1.5 text-[11px] font-bold text-white shadow-lg shadow-emerald-500/30 animate-[scaleIn_0.2s_ease-out]">
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-[#4F98CA] px-1.5 text-[11px] font-bold text-[#EFFFFB] shadow-lg shadow-[#4F98CA]/30 animate-[scaleIn_0.2s_ease-out]">
                 {cartCount}
               </span>
             )}

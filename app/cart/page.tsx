@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { MAX_QUANTITY_PER_ITEM } from "@/lib/cart-service";
 import ConfirmModal from "@/components/ConfirmModal";
+import { toast } from "sonner";
 
 type ConfirmActionType = "clear_cart" | "remove_item" | "decrement_to_zero" | null;
 
@@ -20,10 +21,19 @@ export default function CartPage() {
     switch (confirmAction) {
       case "clear_cart":
         clearCart();
+        toast.info("Cart cleared", {
+          description: "All items have been removed from your cart.",
+        });
         break;
       case "remove_item":
       case "decrement_to_zero":
-        if (pendingItemId) removeFromCart(pendingItemId);
+        if (pendingItemId) {
+          const itemName = cart.find((i) => i.id === pendingItemId)?.name;
+          removeFromCart(pendingItemId);
+          toast.success("Item removed", {
+            description: `${itemName} has been removed from your cart.`,
+          });
+        }
         break;
     }
     setConfirmAction(null);
@@ -61,10 +71,10 @@ export default function CartPage() {
 
   if (cart.length === 0) {
     return (
-      <main className="min-h-screen bg-[#060d09] pt-24 pb-16">
+      <main className="min-h-screen bg-[#272727] pt-24 pb-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-12">
-            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-black/50 overflow-hidden shadow-lg shadow-emerald-500/20 border border-white/10">
+          <div className="rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] p-12">
+            <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#272727]/50 overflow-hidden shadow-lg shadow-[#50D890]/10 border border-[#EFFFFB]/10">
               <Image
                 src="/logo.png"
                 alt="Greenergy Logo"
@@ -73,16 +83,16 @@ export default function CartPage() {
                 className="object-cover h-full w-full"
               />
             </div>
-            <h2 className="text-2xl font-bold text-white mb-2">
+            <h2 className="text-2xl font-bold text-[#EFFFFB] mb-2">
               Your cart is empty
             </h2>
-            <p className="text-gray-400 mb-8">
+            <p className="text-[#EFFFFB]/60 mb-8">
               Explore our green energy products and start building your
               sustainable future.
             </p>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/25"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#50D890] px-6 py-3 text-sm font-semibold text-[#272727] transition-all hover:bg-[#4F98CA] hover:shadow-lg hover:shadow-[#50D890]/25"
             >
               <svg
                 className="h-4 w-4"
@@ -120,14 +130,14 @@ export default function CartPage() {
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-white">Shopping Cart</h1>
-            <p className="mt-1 text-gray-400">
+            <h1 className="text-3xl font-bold text-[#EFFFFB]">Shopping Cart</h1>
+            <p className="mt-1 text-[#EFFFFB]/60">
               {cart.length} {cart.length === 1 ? "item" : "items"} in your cart
             </p>
           </div>
           <button
             onClick={() => setConfirmAction("clear_cart")}
-            className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-400 transition-all hover:bg-red-500/20 hover:border-red-500/30 cursor-pointer"
+            className="rounded-lg border-[#4F98CA]/20 bg-[#4F98CA]/10 px-4 py-2 text-sm font-medium text-[#4F98CA] transition-all hover:bg-[#4F98CA]/20 hover:border-[#4F98CA]/30 cursor-pointer"
           >
             Clear Cart
           </button>
@@ -138,10 +148,10 @@ export default function CartPage() {
           {cart.map((item) => (
             <div
               key={item.id}
-              className="group flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-4 transition-all hover:border-emerald-500/20"
+              className="group flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] p-4 transition-all hover:border-[#50D890]/20"
             >
               {/* Product image */}
-              <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-[#0a120d]">
+              <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl bg-[#EFFFFB]/5">
                 <Image
                   src={item.image}
                   alt={item.name}
@@ -155,18 +165,18 @@ export default function CartPage() {
               <div className="flex-1 min-w-0">
                 <Link
                   href={`/products/${item.id}`}
-                  className="text-base font-semibold text-white truncate hover:underline"
+                  className="text-base font-semibold text-[#EFFFFB] truncate hover:text-[#50D890] transition-colors"
                 >
                   {item.name}
                 </Link>
-                <p className="text-sm text-emerald-400 font-medium mt-0.5">
+                <p className="text-sm text-[#50D890] font-medium mt-0.5">
                   ${item.price.toLocaleString()} each
                 </p>
               </div>
 
               {/* Quantity controls */}
               <div className="flex items-center gap-3">
-                <div className="flex items-center rounded-xl border border-white/10 bg-black/30">
+                <div className="flex items-center rounded-xl border border-[#EFFFFB]/10 bg-[#272727]/50 text-[#EFFFFB]">
                   <button
                     id={`decrement-${item.id}`}
                     onClick={() => handleDecrement(item.id, item.quantity)}
@@ -187,12 +197,17 @@ export default function CartPage() {
                       />
                     </svg>
                   </button>
-                  <span className="flex h-9 w-10 items-center justify-center text-sm font-semibold text-white border-x border-white/10">
+                  <span className="flex h-9 w-10 items-center justify-center text-sm font-semibold text-[#EFFFFB] border-x border-[#EFFFFB]/10">
                     {item.quantity}
                   </span>
                   <button
                     id={`increment-${item.id}`}
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() => {
+                      updateQuantity(item.id, item.quantity + 1);
+                      toast.info("Quantity updated", {
+                        description: `${item.name} quantity increased to ${item.quantity + 1}.`,
+                      });
+                    }}
                     disabled={item.quantity >= MAX_QUANTITY_PER_ITEM}
                     className={`flex h-9 w-9 items-center justify-center rounded-r-xl transition-colors ${
                       item.quantity >= MAX_QUANTITY_PER_ITEM
@@ -223,7 +238,7 @@ export default function CartPage() {
                 )}
 
                 {/* Subtotal */}
-                <span className="w-24 text-right text-base font-bold text-white">
+                <span className="w-24 text-right text-base font-bold text-[#EFFFFB]">
                   ${(item.price * item.quantity).toLocaleString()}
                 </span>
 
@@ -234,7 +249,7 @@ export default function CartPage() {
                     setConfirmAction("remove_item");
                     setPendingItemId(item.id);
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-all hover:bg-red-500/10 hover:text-red-400 cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[#EFFFFB]/40 transition-all hover:bg-[#4F98CA]/10 hover:text-[#4F98CA] cursor-pointer"
                   aria-label={`Remove ${item.name} from cart`}
                 >
                   <svg
@@ -257,33 +272,33 @@ export default function CartPage() {
         </div>
 
         {/* Cart summary */}
-        <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-6">
+        <div className="rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] p-6">
           <div className="flex items-center justify-between mb-4">
-            <span className="text-gray-400">Subtotal</span>
-            <span className="text-lg font-semibold text-white">
+            <span className="text-[#EFFFFB]/60">Subtotal</span>
+            <span className="text-lg font-semibold text-[#EFFFFB]">
               ${cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
-          <div className="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
-            <span className="text-gray-400">Shipping</span>
-            <span className="text-sm font-medium text-emerald-400">
+          <div className="flex items-center justify-between mb-6 pb-6 border-b border-[#EFFFFB]/10">
+            <span className="text-[#EFFFFB]/60">Shipping</span>
+            <span className="text-sm font-medium text-[#50D890]">
               Free Shipping
             </span>
           </div>
           <div className="flex items-center justify-between mb-6">
-            <span className="text-xl font-bold text-white">Total</span>
-            <span className="text-2xl font-bold text-emerald-400">
+            <span className="text-xl font-bold text-[#EFFFFB]">Total</span>
+            <span className="text-2xl font-bold text-[#50D890]">
               ${cartTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
           </div>
 
-          <button className="w-full rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 py-3.5 text-base font-semibold text-white transition-all hover:from-emerald-600 hover:to-green-700 hover:shadow-lg hover:shadow-emerald-500/25 cursor-pointer">
+          <button className="w-full rounded-xl bg-gradient-to-r from-[#50D890] to-[#4F98CA] py-3.5 text-base font-bold text-[#272727] transition-all hover:shadow-lg hover:shadow-[#50D890]/25 cursor-pointer hover:scale-[1.02]">
             Proceed to Checkout
           </button>
 
           <Link
             href="/products"
-            className="mt-3 flex items-center justify-center gap-2 py-2 text-sm text-gray-400 transition-colors hover:text-emerald-400"
+            className="mt-3 flex items-center justify-center gap-2 py-2 text-sm text-[#EFFFFB]/60 transition-colors hover:text-[#50D890]"
           >
             <svg
               className="h-4 w-4"

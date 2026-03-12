@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import type { Product } from "@/lib/products";
 import Link from "next/link";
+import { toast } from "sonner";
 
 interface ProductCardProps {
   product: Product;
@@ -22,19 +23,22 @@ export default function ProductCard({ product }: ProductCardProps) {
       image: product.image,
     });
     setAdded(true);
+    toast.success("Added to cart", {
+      description: `${product.name} has been added to your energy setup.`,
+    });
     setTimeout(() => setAdded(false), 1200);
   };
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] shadow-lg transition-all duration-300 hover:shadow-emerald-500/10 hover:shadow-2xl hover:-translate-y-1">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] shadow-lg transition-all duration-300 hover:shadow-[#50D890]/10 hover:shadow-2xl hover:-translate-y-1">
       <Link href={`/products/${product.id}`} className="contents">
         {/* Category badge */}
-        <span className="absolute top-3 left-3 z-10 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-sm border border-emerald-500/20">
+        <span className="absolute top-3 left-3 z-10 rounded-full bg-[#4F98CA]/20 px-3 py-1 text-xs font-medium text-[#4F98CA] backdrop-blur-sm border border-[#4F98CA]/20">
           {product.category}
         </span>
 
         {/* Product image */}
-        <div className="relative h-56 w-full overflow-hidden bg-gradient-to-br from-[#0a120d] to-[#111f14]">
+        <div className="relative h-56 w-full overflow-hidden bg-[#EFFFFB]/5">
           <Image
             src={product.image}
             alt={product.name}
@@ -43,15 +47,15 @@ export default function ProductCard({ product }: ProductCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
           {/* Shine overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#EFFFFB]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
 
         {/* Content */}
         <div className="flex flex-1 flex-col gap-3 p-5 pb-0">
-          <h3 className="text-lg font-semibold text-white leading-snug group-hover:text-emerald-400 transition-colors">
+          <h3 className="text-lg font-semibold text-[#EFFFFB] leading-snug group-hover:text-[#50D890] transition-colors">
             {product.name}
           </h3>
-          <p className="text-sm text-gray-400 leading-relaxed line-clamp-2">
+          <p className="text-sm text-[#EFFFFB]/60 leading-relaxed line-clamp-2">
             {product.description}
           </p>
         </div>
@@ -60,7 +64,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Button section (kept outside link so clicking button doesn't navigate) */}
       <div className="px-5 pb-5 mt-auto pt-4 flex items-end justify-between">
         <div>
-          <span className="text-2xl font-bold text-emerald-400">
+          <span className="text-2xl font-bold text-[#50D890]">
             ${product.price.toLocaleString()}
           </span>
         </div>
@@ -70,8 +74,8 @@ export default function ProductCard({ product }: ProductCardProps) {
             onClick={handleAddToCart}
             className={`relative cursor-pointer overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${
               added
-                ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/30"
-                : "bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-white hover:shadow-lg hover:shadow-emerald-500/25"
+                ? "bg-[#50D890] text-[#272727] shadow-lg shadow-[#50D890]/30"
+                : "bg-[#50D890]/15 text-[#50D890] hover:bg-[#50D890] hover:text-[#272727] hover:shadow-lg hover:shadow-[#50D890]/25"
             }`}
           >
             <span

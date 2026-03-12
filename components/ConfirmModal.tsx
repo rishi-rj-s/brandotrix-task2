@@ -46,25 +46,25 @@ export default function ConfirmModal({
 
   const confirmColors =
     variant === "danger"
-      ? "bg-red-500 hover:bg-red-600 shadow-red-500/25 hover:shadow-red-500/40"
-      : "bg-amber-500 hover:bg-amber-600 shadow-amber-500/25 hover:shadow-amber-500/40";
+      ? "bg-[#4F98CA] hover:bg-[#4F98CA]/80 shadow-[#4F98CA]/25 hover:shadow-[#4F98CA]/40"
+      : "bg-[#4F98CA]/60 hover:bg-[#4F98CA]/80 shadow-[#4F98CA]/25 hover:shadow-[#4F98CA]/40";
 
   return (
     <dialog
       ref={dialogRef}
       onClick={handleBackdropClick}
-      className="fixed inset-0 z-[100] m-auto w-full max-w-sm rounded-2xl border border-white/10 bg-[#111a14] p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="fixed inset-0 z-[100] m-auto w-full max-w-sm rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
     >
       <div className="p-6">
         {/* Icon */}
         <div
           className={`mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full ${
-            variant === "danger" ? "bg-red-500/10" : "bg-amber-500/10"
+            variant === "danger" ? "bg-[#4F98CA]/10" : "bg-[#4F98CA]/5"
           }`}
         >
           <svg
             className={`h-6 w-6 ${
-              variant === "danger" ? "text-red-400" : "text-amber-400"
+              variant === "danger" ? "text-[#4F98CA]" : "text-[#4F98CA]/80"
             }`}
             fill="none"
             viewBox="0 0 24 24"
@@ -79,10 +79,10 @@ export default function ConfirmModal({
           </svg>
         </div>
 
-        <h3 className="text-center text-lg font-semibold text-white mb-2">
+        <h3 className="text-center text-lg font-semibold text-[#EFFFFB] mb-2">
           {title}
         </h3>
-        <p className="text-center text-sm text-gray-400 leading-relaxed">
+        <p className="text-center text-sm text-[#EFFFFB]/60 leading-relaxed">
           {message}
         </p>
 
@@ -90,7 +90,7 @@ export default function ConfirmModal({
         <div className="mt-6 flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 rounded-xl border border-white/10 bg-white/5 py-2.5 text-sm font-medium text-gray-300 transition-all hover:bg-white/10 cursor-pointer"
+            className="flex-1 rounded-xl border border-[#EFFFFB]/10 bg-[#EFFFFB]/5 py-2.5 text-sm font-medium text-[#EFFFFB]/60 transition-all hover:bg-[#EFFFFB]/10 cursor-pointer"
           >
             {cancelLabel}
           </button>
