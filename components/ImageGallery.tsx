@@ -49,9 +49,9 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
             onClick={() => setActiveIndex(idx)}
             className={`relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
               activeIndex === idx
-                ? "border-emerald-500 shadow-lg shadow-emerald-500/20"
-                : "border-white/10 hover:border-emerald-500/50"
-            } bg-[#0a120d]`}
+                ? "border-[#50D890] shadow-lg shadow-[#50D890]/20"
+                : "border-[#EFFFFB]/10 hover:border-[#50D890]/50"
+            } bg-[#272727]`}
             aria-label={`View image ${idx + 1}`}
           >
             <Image
@@ -66,7 +66,7 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
       </div>
 
       {/* Main image with zoom */}
-      <div className="flex-1 relative rounded-2xl border border-white/10 bg-gradient-to-br from-[#0a120d] to-[#111f14] overflow-hidden group h-[300px] md:h-[500px]">
+      <div className="flex-1 relative rounded-2xl border border-[#EFFFFB]/10 bg-[#272727] overflow-hidden group h-[300px] md:h-[500px]">
         <div 
           ref={imgContainerRef}
           className="absolute inset-0 cursor-zoom-in"
@@ -101,7 +101,7 @@ export default function ImageGallery({ images, productName }: ImageGalleryProps)
         </div>
         
         {/* Helper text overlay */}
-        <div className="absolute top-4 right-4 rounded-full bg-black/50 backdrop-blur-md px-3 py-1.5 text-xs text-white/70 flex items-center gap-1.5 opacity-100 transition-opacity group-hover:opacity-0 pointer-events-none">
+        <div className="absolute top-4 right-4 rounded-full bg-[#272727]/50 backdrop-blur-md px-3 py-1.5 text-xs text-[#EFFFFB]/70 flex items-center gap-1.5 opacity-100 transition-opacity group-hover:opacity-0 pointer-events-none">
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
           </svg>

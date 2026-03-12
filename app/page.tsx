@@ -1,198 +1,263 @@
 import Link from "next/link";
-import Image from "next/image";
+import Hero from "@/components/ui/animated-shader-hero";
+import { BackgroundShader } from "@/components/ui/background-shader";
+import { Sparkles, Zap, ShieldCheck, Star, CircleArrowRight } from "lucide-react";
+import { CardStack, CardStackItem } from "@/components/ui/card-stack";
+import TestimonialCards, { TestimonialData } from "@/components/ui/expand-cards";
+
+const featureItems: CardStackItem[] = [
+  {
+    id: 1,
+    title: "Premium Quality",
+    description: "Sourced from top-tier manufacturers with rigorous quality certifications and testing.",
+    imageSrc: "/features/feature-1.png",
+  },
+  {
+    id: 2,
+    title: "Free Shipping",
+    description: "Enjoy free shipping on every order. We deliver nationwide with careful handling.",
+    imageSrc: "/features/feature-2.png",
+  },
+  {
+    id: 3,
+    title: "10-Year Warranty",
+    description: "Every product comes backed by an industry-leading 10-year warranty for total peace of mind.",
+    imageSrc: "/features/feature-3.png",
+  },
+  {
+    id: 4,
+    title: "Eco Impact",
+    description: "Join a community dedicated to reducing carbon footprint through sustainable innovation.",
+    imageSrc: "/features/feature-4.png",
+  }
+];
+
+const testimonialsData: TestimonialData[] = [
+  {
+    id: 1,
+    name: "Sarah Johnson",
+    role: "Sustainable Architect",
+    company: "EcoBuild",
+    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&auto=format&fit=crop&q=80",
+    testimonial: "The performance of the 400W solar panels exceeded my expectations. They look stunning on the roof and the energy yield is consistent even on cloudy days."
+  },
+  {
+    id: 2,
+    name: "Marcus Thorne",
+    role: "Off-Grid Specialist",
+    company: "WildTech",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=800&auto=format&fit=crop&q=80",
+    testimonial: "The hybrid inverter is a game changer. The switching speed is so fast that my work computers don't even flicker during power outages. Pure quality."
+  },
+  {
+    id: 3,
+    name: "Elena Rodriguez",
+    role: "Environmental Consultant",
+    company: "GreenVision",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80",
+    testimonial: "Customer service at Greenergy is exceptional. They helped me design my entire residential setup from scratch and the carbon savings are incredible."
+  },
+  {
+    id: 4,
+    name: "David Chen",
+    role: "Solar Installer",
+    company: "SunLogic",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&auto=format&fit=crop&q=80",
+    testimonial: "I've installed hundreds of batteries, but the Greenergy PowerWall is by far the easiest to configure. The app integration is flawless."
+  },
+  {
+    id: 5,
+    name: "Sophia Martinez",
+    role: "Homeowner",
+    company: "Residential",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80",
+    testimonial: "Switching to solar was the best decision for our family. Our energy bills dropped by 80%, and we feel good about our contribution to the planet."
+  },
+  {
+    id: 6,
+    name: "James Wilson",
+    role: "Tech Lead",
+    company: "FutureGrid",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&auto=format&fit=crop&q=80",
+    testimonial: "The build quality of their turbines is remarkable. Low noise, high output, and the maintenance intervals are much longer than competitors."
+  },
+  {
+    id: 7,
+    name: "Dr. Linda Gray",
+    role: "Sustainability Director",
+    company: "GreenCity",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=80",
+    testimonial: "We've implemented Greenergy solutions across our entire campus. The carbon reduction is quantifiable and the financial ROI was reached in record time."
+  }
+];
 
 export const metadata = {
   title: "Greenergy — Premium Green Energy Products",
   description:
-    "Shop solar panels, inverters, batteries, wind turbines and more. Build a sustainable future with Greenergy.",
+    "Shop solar panels, inverters, batteries, wind turbines and more. Build a sustainable future with Greenergy",
 };
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#060d09]">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-24 pb-20">
-        {/* Animated gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/30 via-[#060d09] to-green-900/20" />
-        <div className="absolute top-1/4 -left-32 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 h-96 w-96 rounded-full bg-green-500/10 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center text-center pt-8 pb-8">
-            <div className="mb-8 flex h-24 w-24 items-center justify-center rounded-2xl bg-black/50 overflow-hidden shadow-2xl shadow-emerald-500/20 border border-white/10 relative group">
-               <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-               <Image
-                 src="/logo.png"
-                 alt="Greenergy Logo"
-                 width={96}
-                 height={96}
-                 className="object-cover h-full w-full transform group-hover:scale-105 transition-transform duration-500"
-               />
-            </div>
-            <span className="inline-block rounded-full bg-emerald-500/10 px-5 py-2 text-sm font-medium text-emerald-400 border border-emerald-500/20 mb-8 animate-[scaleIn_0.5s_ease-out]">
-              ⚡ The Future of Energy is Here
-            </span>
-
-            <h1 className="text-5xl font-extrabold text-white sm:text-6xl lg:text-7xl tracking-tight leading-tight max-w-4xl">
-              Clean Energy,{" "}
-              <span className="bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 bg-clip-text text-transparent">
-                Brighter Future
-              </span>
-            </h1>
-
-            <p className="mt-6 text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed">
-              Discover premium solar panels, inverters, batteries, and
-              more — everything you need to power your home and business
-              sustainably.
-            </p>
-
-            <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:from-emerald-600 hover:to-green-700 hover:shadow-emerald-500/40 hover:-translate-y-0.5"
-              >
-                Shop Now
-                <svg
-                  className="h-5 w-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M14 5l7 7m0 0l-7 7m7-7H3"
-                  />
-                </svg>
-              </Link>
-              <Link
-                href="/products"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-8 py-4 text-base font-semibold text-gray-300 transition-all hover:bg-white/10 hover:text-white hover:-translate-y-0.5"
-              >
-                View Catalog
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main className="min-h-screen relative overflow-x-hidden">
+      <BackgroundShader />
+      <Hero
+        trustBadge={{
+          text: "Trusted by 50,000+ eco-conscious enthusiasts",
+          icons: [<Sparkles key="1" size={16} />, <Zap key="2" size={16} />, <ShieldCheck key="3" size={16} />]
+        }}
+        headline={{
+          line1: "Clean Energy,",
+          line2: "Brighter Future"
+        }}
+        subtitle="Discover premium solar panels, inverters, batteries, and more — everything you need to power your home and business sustainably."
+        className="-mt-16"
+      />
 
       {/* Features Section */}
-      <section className="relative py-20 border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Why Choose{" "}
-              <span className="text-emerald-400">Greenergy</span>?
-            </h2>
-            <p className="mt-4 text-gray-400 max-w-xl mx-auto">
-              We deliver top-tier renewable energy products with unmatched
-              quality, support, and value.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {/* Feature 1 */}
-            <div className="group rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-8 transition-all duration-300 hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
-                Premium Quality
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                All our products are sourced from top-tier manufacturers with rigorous quality certifications and testing.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="group rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-8 transition-all duration-300 hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H18.75m-7.5-10.5H6.375c-.621 0-1.125.504-1.125 1.125v8.25c0 .621.504 1.125 1.125 1.125h7.5c.621 0 1.125-.504 1.125-1.125V7.875c0-.621-.504-1.125-1.125-1.125z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
-                Free Shipping
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Enjoy free shipping on every order. We deliver nationwide with careful handling and tracking.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="group rounded-2xl border border-white/10 bg-gradient-to-br from-[#0f1a12] to-[#162016] p-8 transition-all duration-300 hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-semibold text-white mb-2">
-                10-Year Warranty
-              </h3>
-              <p className="text-gray-400 text-sm leading-relaxed">
-                Every product comes backed by an industry-leading 10-year warranty for total peace of mind.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="relative py-16 border-t border-white/5">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {[
-              { value: "50K+", label: "Customers" },
-              { value: "120K+", label: "Panels Installed" },
-              { value: "98%", label: "Satisfaction" },
-              { value: "24/7", label: "Support" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-emerald-400 to-green-300 bg-clip-text text-transparent">
-                  {stat.value}
-                </div>
-                <div className="mt-1 text-sm text-gray-400 font-medium">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="relative py-20 border-t border-white/5">
-        <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/10 to-transparent" />
-        <div className="relative mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl mb-4">
-            Ready to Go Green?
-          </h2>
-          <p className="text-gray-400 mb-8 text-lg">
-            Join thousands of homeowners who have switched to sustainable energy
-            with Greenergy.
-          </p>
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:from-emerald-600 hover:to-green-700 hover:shadow-emerald-500/40 hover:-translate-y-0.5"
+      <section className="relative h-screen overflow-hidden bg-[#272727]">
+        {/* Looping Background Asset */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-black/50 z-10" />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-cover opacity-40"
           >
-            Explore Products
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M14 5l7 7m0 0l-7 7m7-7H3"
-              />
-            </svg>
-          </Link>
+            <source
+              src="/features/bg-features.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-[#50D890]/30 to-transparent z-20" />
+
+        <div className="relative z-20 h-full flex items-center">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+              <div className="text-left shrink-0 max-w-xl">
+                <span className="text-[#50D890] font-bold uppercase tracking-[0.2em] text-xs mb-4 block">
+                  Why Greenergy?
+                </span>
+                <h2 className="text-5xl md:text-6xl font-black text-[#EFFFFB] tracking-tighter mb-6 leading-[0.9]">
+                  The Future of <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#50D890] to-[#4F98CA]">Sustainable</span> <br />
+                  Power
+                </h2>
+                <p className="text-[#EFFFFB]/60 text-lg leading-relaxed">
+                  We bridge the gap between innovation and accessibility, providing world-class energy solutions that don't compromise on style or efficiency.
+                </p>
+              </div>
+
+              <div className="flex justify-center lg:justify-end overflow-visible">
+                <CardStack
+                  items={featureItems}
+                  cardWidth={480}
+                  cardHeight={320}
+                  overlap={0.75}
+                  autoAdvance
+                  intervalMs={3000}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="relative h-screen overflow-hidden bg-[#272727]/30 backdrop-blur-md">
+        <div className="relative z-20 h-full flex items-center">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+            <div className="text-center mb-8">
+              <span className="text-[#4F98CA] font-bold uppercase tracking-[0.2em] text-[10px] mb-2 block">
+                Social Proof
+              </span>
+              <h2 className="text-4xl md:text-5xl font-black text-[#EFFFFB] tracking-tighter mb-4 leading-tight">
+                What Our <span className="text-[#50D890]">Community</span> Says
+              </h2>
+              <div className="flex items-center justify-center gap-2 text-[#EFFFFB]/40 bg-[#EFFFFB]/5 px-4 py-1.5 rounded-full border border-[#EFFFFB]/10 w-fit mx-auto">
+                <Star className="fill-[#50D890] text-[#50D890] size-3" />
+                <span className="text-xs font-bold uppercase tracking-wider">4.9/5 Average Rating</span>
+              </div>
+            </div>
+
+            <TestimonialCards testimonials={testimonialsData} />
+          </div>
+        </div>
+      </section>
+      {/* Stats & CTA Combined Section - High Tech Dashboard Redesign */}
+      <section className="relative h-screen overflow-hidden">
+        {/* Refined contrast overlay */}
+        <div className="absolute inset-0 z-0 bg-[#272727]/30 backdrop-blur-[2px] pointer-events-none" />
+        
+        <div className="relative z-20 h-full flex items-center">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              {/* Left Side: Call to Action */}
+              <div className="lg:col-span-7 text-left space-y-8">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#50D890]/10 border border-[#50D890]/20 text-[#50D890] font-bold text-[10px] uppercase tracking-[0.2em] mb-4">
+                  <Zap size={14} className="fill-[#50D890]" />
+                  Join the Mission
+                </div>
+                
+                <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#EFFFFB] tracking-tighter leading-[0.85] uppercase">
+                  Powering <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-br from-[#50D890] via-[#EFFFFB] to-[#4F98CA]">Tomorrow</span>
+                </h2>
+                
+                <p className="text-[#EFFFFB]/50 max-w-xl text-lg md:text-xl font-medium leading-relaxed italic border-l-4 border-[#50D890] pl-6 py-2">
+                  "The most effective way to predict the future is to build it. Step into a world where energy is clean, consistent, and owned by you."
+                </p>
+
+                <div className="relative group w-fit">
+                  <div className="absolute -inset-1 bg-gradient-to-r from-[#50D890] to-[#4F98CA] rounded-full blur opacity-20 group-hover:opacity-60 transition duration-500"></div>
+                  <Link
+                    href="/products"
+                    className="relative inline-flex items-center gap-4 bg-[#EFFFFB] px-10 py-5 rounded-full text-lg font-black text-[#272727] transition-all duration-300 hover:bg-[#50D890] active:scale-95 uppercase tracking-tighter"
+                  >
+                    Get Started Now
+                    <CircleArrowRight className="size-6 shrink-0" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Side: High-Tech Metrics Dashboard */}
+              <div className="lg:col-span-5 grid grid-cols-1 gap-6 relative">
+                 {/* Visual HUD Decoration */}
+                 <div className="absolute -inset-8 bg-[#50D890]/5 blur-[80px] rounded-full z-0 pointer-events-none" />
+                 
+                 {[
+                   { value: "50K+", label: "Trusted Partners", desc: "Energy Independence achieved", icon: <Sparkles className="text-[#50D890]" size={20} /> },
+                   { value: "120K", label: "Active Panels", desc: "Net-zero energy produced", icon: <Zap className="text-[#4F98CA]" size={20} /> },
+                   { value: "98%", label: "Satisfaction", desc: "Premium support rating", icon: <ShieldCheck className="text-[#EFFFFB]" size={20} /> },
+                 ].map((stat, i) => (
+                   <div key={i} className="relative z-10 p-6 rounded-3xl border border-[#EFFFFB]/5 bg-[#272727]/40 backdrop-blur-xl group hover:border-[#50D890]/20 transition-all duration-500 overflow-hidden">
+                      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-white/5 to-transparent -mr-16 -mt-16 rounded-full group-hover:scale-150 transition-transform duration-1000" />
+                      
+                      <div className="flex items-start gap-5">
+                         <div className="p-3 rounded-2xl bg-[#EFFFFB]/5 border border-[#EFFFFB]/10">
+                            {stat.icon}
+                         </div>
+                         <div>
+                            <div className="text-4xl font-black text-[#EFFFFB] tracking-tighter mb-1">
+                               {stat.value}
+                            </div>
+                            <div className="text-sm font-bold text-[#50D890] uppercase tracking-widest mb-1.5">
+                               {stat.label}
+                            </div>
+                            <div className="text-[11px] font-medium text-[#EFFFFB]/30 uppercase tracking-tight italic">
+                               {stat.desc}
+                            </div>
+                         </div>
+                      </div>
+                   </div>
+                 ))}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
